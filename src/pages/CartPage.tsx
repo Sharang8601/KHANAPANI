@@ -19,7 +19,7 @@ const Cart = () => {
 
   const [loadingItemId, setLoadingItemId] = useState<string | null>(null);
 
-  const [clearingCart, setClearingCart] = useState(false);
+  const [, setClearingCart] = useState(false);
 
   if (!cart || cart.length === 0) {
     return (
@@ -163,14 +163,14 @@ const clearCart = async () => {
 
           <div className="flex items-center gap-3">
 
-            <button className="rounded-full boder p-2 hover:bg-gray-100 disabled:opacity-50" disabled={isLoading} onClick={() => decreaseQty(item._id)}>
+            <button className="rounded-full border p-2 hover:bg-gray-100 disabled:opacity-50" disabled={isLoading} onClick={() => decreaseQty(item._id)}>
               {isLoading ? (<VscLoading size={16} className="animate-spin" />) : (<BiMinus size={16} />) }             
             </button>
 
             <span className="font-medium">{cartItem.quantity}</span>
               
 
-            <button className="rounded-full boder p-2 hover:bg-gray-100 disabled:opacity-50" disabled={isLoading} onClick={() => increaseQty(item._id)}>
+            <button className="rounded-full border p-2 hover:bg-gray-100 disabled:opacity-50" disabled={isLoading} onClick={() => increaseQty(item._id)}>
               {isLoading ? (<VscLoading size={16} className="animate-spin" />) : (<BiPlus size={16} />) }             
             </button>
             </div>
@@ -234,7 +234,7 @@ const clearCart = async () => {
 </button>
 <button
   onClick={clearCart}
-  className="mt-3 w-full rounded-lg bg-[#383535] py-3 text-sm font-semibold text-white hover:bg-gray-900 flex justify-center item-center gap-3 "
+  className="mt-3 w-full rounded-lg bg-[#383535] py-3 text-sm font-semibold text-white hover:bg-gray-900 flex justify-center items-center gap-3 "
 >
   Clear Cart <TbTrash size={16}  />
 </button>
