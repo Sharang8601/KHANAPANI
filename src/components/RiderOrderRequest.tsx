@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { riderService } from '../main';
 import axios from 'axios';
 import toast from 'react-hot-toast';
-import { useAppData } from '../context/AppContext'; // 👈 1. Import App Context
 
 interface Props {
   orderId: string;
@@ -10,8 +9,7 @@ interface Props {
 }
 
 const RiderOrderRequest = ({ orderId, onAccepted }: Props) => {
-  const { user } = useAppData(); // 👈 2. Access the logged-in user profile
-  const [accepting, setAccepting] = useState(false);
+ const [accepting, setAccepting] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState(10);
 
   useEffect(() => {
@@ -33,7 +31,7 @@ const RiderOrderRequest = ({ orderId, onAccepted }: Props) => {
   setAccepting(true);
   try {
     // FIXED: Changed from PUT to POST and used your exact native backend path string
-    const { data } = await axios.post(
+    await axios.post(
       `${riderService}/api/rider/accept/${orderId}`,
       {}, // Keep request body empty because your backend is reading params and isAuth tokens
       {
